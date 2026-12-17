@@ -33,6 +33,11 @@ export interface Props {
 // destructure frontmatter
 const { title, meta_title, description, image, noindex, canonical } =
   Astro.props;
+// náhled pro sdílení: zástupný obrázek ze šablony se nepoužije
+const shareImage =
+  image && !image.includes("image-placeholder")
+    ? image
+    : config.metadata.meta_image;
 ---
 
 <!doctype html>
@@ -140,17 +145,13 @@ const { title, meta_title, description, image, noindex, canonical } =
     <!-- og-image -->
     <meta
       property="og:image"
-      content={`${config.site.base_url}${
-        image ? image : config.metadata.meta_image
-      }`}
+      content={`${config.site.base_url}${shareImage}`}
     />
 
     <!-- twitter-image -->
     <meta
       name="twitter:image"
-      content={`${config.site.base_url}${
-        image ? image : config.metadata.meta_image
-      }`}
+      content={`${config.site.base_url}${shareImage}`}
     />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
