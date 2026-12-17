@@ -10,7 +10,7 @@ social:
 
   - name: linkedin
     icon: FaLinkedin
-    link: https://cz.linkedin.com/in/vozarjakub/en
+    link: https://www.linkedin.com/in/vozarjakub
 ---
 
 Dělám Power BI a data engineering. Víc na stránce [O mně](/o-mne).
