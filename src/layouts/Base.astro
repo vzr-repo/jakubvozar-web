@@ -28,10 +28,11 @@ export interface Props {
   image?: string;
   noindex?: boolean;
   canonical?: string;
+  jsonLd?: Record<string, unknown>;
 }
 
 // destructure frontmatter
-const { title, meta_title, description, image, noindex, canonical } =
+const { title, meta_title, description, image, noindex, canonical, jsonLd } =
   Astro.props;
 // náhled pro sdílení: zástupný obrázek ze šablony se nepoužije
 const shareImage =
@@ -91,6 +92,17 @@ const shareImage =
 
     <!-- noindex robots -->
     {noindex && <meta name="robots" content="noindex,nofollow" />}
+
+    <!-- strukturovaná data (JSON-LD) -->
+    {
+      jsonLd && (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")}
+        />
+      )
+    }
 
     <!-- meta-description -->
     <meta

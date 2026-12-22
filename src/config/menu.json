@@ -31,6 +31,10 @@
       "url": "/dashboardy"
     },
     {
+      "name": "Obec v grafu",
+      "url": "/projekty/obec-v-grafu"
+    },
+    {
       "name": "Trading backtest",
       "url": "/dashboardy/trading-backtest"
     },

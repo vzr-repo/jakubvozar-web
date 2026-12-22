@@ -1,0 +1,83 @@
+---
+import Base from "@/layouts/Base.astro";
+import { PERSON_ID, SITE_URL } from "@/lib/structuredData";
+
+const PROJECT_URL = "https://obecvgrafu.cz/";
+const pageUrl = `${SITE_URL}/projekty/obec-v-grafu`;
+const metaTitle = "Obec v grafu | Jakub Vozar";
+const description =
+  "Obec v grafu je web Jakuba Vozara s rozpočty, investicemi a daty o obcích v Česku. Proč vznikl a co na něm najdete.";
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${pageUrl}#webpage`,
+  url: pageUrl,
+  name: metaTitle,
+  description,
+  inLanguage: "cs",
+  about: {
+    "@type": "WebSite",
+    "@id": `${PROJECT_URL}#website`,
+    name: "Obec v grafu",
+    url: PROJECT_URL,
+    creator: { "@id": PERSON_ID },
+  },
+};
+---
+
+<Base
+  title="Obec v grafu"
+  meta_title={metaTitle}
+  description={description}
+  canonical={pageUrl}
+  jsonLd={jsonLd}
+>
+  <section class="section-sm">
+    <div class="container">
+      <div class="row justify-center">
+        <div class="lg:col-8">
+          <h1 class="h2 mb-4">Obec v grafu</h1>
+          <p class="mb-10 text-lg">
+            Jmenuju se Jakub Vozar a Obec v grafu je můj projekt. Ukazuje v
+            grafech, jak hospodaří obce v Česku: rozpočty, investice, počty
+            obyvatel a nezaměstnanost. Zdroje dat jsou na webu uvedené.
+          </p>
+
+          <h2 class="h3 mb-6">Proč vznikl</h2>
+          <p class="mb-12">
+            Po komunálních volbách mi došlo, že neznám čísla vlastního města.
+            Nevěděl jsem, jaké investice se schovávají za sliby politiků, ani
+            jestli dělají to, co říkají. Data jsou veřejná, jen se v nich špatně
+            hledá. Tak jsem je začal dávat na jedno místo.
+          </p>
+
+          <h2 class="h3 mb-6">Co tam najdete</h2>
+          <div class="content mb-12">
+            <ul>
+              <li>přehled obcí, okresů a krajů</li>
+              <li>srovnání obcí mezi sebou</li>
+              <li>
+                detailní reporty vybraných měst, třeba Ostravy, Olomouce nebo
+                Nového Jičína
+              </li>
+              <li>otevřená data ke stažení</li>
+            </ul>
+          </div>
+
+          <div class="mb-12 text-center">
+            <a class="btn btn-primary" href={PROJECT_URL}>Otevřít Obec v grafu</a>
+          </div>
+
+          <div class="content">
+            <p>
+              Našli jste chybu nebo vám u vaší obce něco chybí? <a
+                href="/kontakt">Napište mi</a
+              >.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

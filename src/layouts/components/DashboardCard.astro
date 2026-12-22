@@ -16,5 +16,5 @@ const { dashboard: d }: { dashboard: Dashboard } = Astro.props;
       ))
     }
   </div>
-  <a href={d.url} class="btn btn-outline-primary btn-sm">Otevřít dashboard →</a>
+  <a href={d.url} class="btn btn-outline-primary btn-sm">{d.linkLabel ?? "Otevřít dashboard →"}</a>
 </div>

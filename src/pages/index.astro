@@ -2,7 +2,8 @@
 import DashboardCard from "@/components/DashboardCard.astro";
 import Base from "@/layouts/Base.astro";
 import { getListPage } from "@/lib/contentParser.astro";
-import { dashboards } from "@/lib/dashboards";
+import { dashboards, obecVGrafu } from "@/lib/dashboards";
+import { person } from "@/lib/structuredData";
 import { markdownify } from "@/lib/utils/textConverter";
 import CallToAction from "@/partials/CallToAction.astro";
 import { FaCheck } from "react-icons/fa";
@@ -12,10 +13,13 @@ const call_to_action = await getListPage("ctaSection", "call-to-action");
 
 const { banner, blocks, blocks_button } = homepage.data;
 const dashboardsSection = homepage.data.dashboards;
-const featured = dashboards.filter((d) => d.featured).slice(0, 3);
+const featured = [
+  obecVGrafu,
+  ...dashboards.filter((d) => d.featured).slice(0, 3),
+];
 ---
 
-<Base>
+<Base jsonLd={{ "@context": "https://schema.org", ...person }}>
   <!-- Banner -->
   <section class="section pt-14">
     <div class="container">
@@ -83,7 +87,7 @@ const featured = dashboards.filter((d) => d.featured).slice(0, 3);
       <div class="row gy-4">
         {
           featured.map((d) => (
-            <div class="md:col-6 lg:col-4">
+            <div class="md:col-6">
               <DashboardCard dashboard={d} />
             </div>
           ))

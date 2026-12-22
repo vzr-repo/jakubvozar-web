@@ -20,6 +20,8 @@ Tak jsem se dostal k Power BI. Dnes je to moje hlavní práce: datové modely, m
 
 Dashboard je jen tak dobrý, jak dobrá jsou data pod ním. Proto si stavím i to, co je pod ním: Python, Postgres, noční načítání dat. Ukázky jsou v [dashboardech](/dashboardy) a v [blogu](/blog).
 
+Ve volném čase stavím [Obec v grafu](/projekty/obec-v-grafu), web s daty o českých obcích.
+
 ### Co nabízím
 
 [Audit Power BI modelu](/audit): za týden zjistím, jestli je váš model připravený na AI.

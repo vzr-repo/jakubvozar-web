@@ -5,6 +5,7 @@ export interface Dashboard {
   tags: string[];
   url: string;
   featured?: boolean;
+  linkLabel?: string;
 }
 
 export const dashboards: Dashboard[] = [
@@ -48,5 +49,15 @@ export const dashboards: Dashboard[] = [
     url: "/dashboardy/trading-backtest",
   },
 ];
+
+// Vlastní web, ne dashboard: karta jen na homepage, vede na stránku projektu
+export const obecVGrafu: Dashboard = {
+  title: "Jak hospodaří obce v Česku",
+  description:
+    "Můj web s rozpočty, investicemi a daty o obcích, okresech a krajích.",
+  tags: ["Obce", "Rozpočty", "Otevřená data"],
+  url: "/projekty/obec-v-grafu",
+  linkLabel: "Obec v grafu",
+};
 
 export const DATA_BASE_URL = "https://data.jakubvozar.cz";
